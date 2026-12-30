@@ -1,10 +1,12 @@
 /**
  * Small helpers for rendering site-wide data (src/data/site.json).
  */
-/** "John Lexter" → "JL" */
+/** "John Lexter S. Hiteroza" → "JL" (first two name parts, skipping initials) */
 export function initials(name: string): string {
   return name
     .split(/\s+/)
+    .filter((word) => word.replace(/\./g, '').length > 1)
+    .slice(0, 2)
     .map((word) => word[0]?.toUpperCase() ?? '')
     .join('');
 }

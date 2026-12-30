@@ -28,7 +28,7 @@ const photo = site.avatar ?? '/images/profile/placeholder-avatar.svg';
 
 <section class:list={['wrap', s.hero]} aria-labelledby="hero-title">
   <div class={s.copy}>
-    <Pill dot>{hero.badge}</Pill>
+    <Pill dot class={s.badge}>{site.availability}</Pill>
 
     <h1 id="hero-title" class:list={['t-display', s.name]}>
       {first}<br />{rest.join(' ')}

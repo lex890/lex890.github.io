@@ -23,21 +23,28 @@ const { job, index } = Astro.props;
 
 <article class:list={[s.card, 'hr']}>
   <div class={s.meta}>
-    <StatPill num={index} label={job.company} sub={city(job.location)} href={job.companyUrl ?? undefined} />
+    <StatPill
+      num={index}
+      label={job.company}
+      sub={job.location ? city(job.location) : null}
+      href={job.companyUrl ?? undefined}
+    />
     <h3 class={s.role}>{job.role}</h3>
     <DateTag>{formatRange(job.start, job.end)}</DateTag>
   </div>
 
   <div class={s.body}>
     <DiamondList items={job.highlights} />
-    <ul class={s.tech} aria-label="Tech used">
-      {
-        job.tech.map((t) => (
-          <li>
-            <Chip>{t}</Chip>
-          </li>
-        ))
-      }
-    </ul>
+    {
+      job.tech.length > 0 && (
+        <ul class={s.tech} aria-label="Tech used">
+          {job.tech.map((t) => (
+            <li>
+              <Chip>{t}</Chip>
+            </li>
+          ))}
+        </ul>
+      )
+    }
   </div>
 </article>

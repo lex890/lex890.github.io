@@ -58,11 +58,13 @@ const neighbours = [
 
     <header class={s.hero}>
       <div class={s.intro}>
-        <p class:list={[s.byline, 'hf', 'hf-dark']}>
-          <span>{project.client}</span>
-          <span class:list={[s.rule, 'rule']} aria-hidden="true"></span>
-          <span class={s.role}>{project.role}</span>
-        </p>
+        {(project.client || project.role) && (
+          <p class:list={[s.byline, 'hf', 'hf-dark']}>
+            {project.client && <span>{project.client}</span>}
+            {project.client && project.role && <span class:list={[s.rule, 'rule']} aria-hidden="true"></span>}
+            {project.role && <span class={s.role}>{project.role}</span>}
+          </p>
+        )}
         <h1 class={s.title}>{project.title}</h1>
         <p class:list={['t-body-lg', s.summary]}>{project.summary}</p>
         <div class={s.techBlock}>

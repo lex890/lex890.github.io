@@ -28,7 +28,7 @@ const href = `/projects/${project.slug}`;
   <SlantFrame src={project.image} alt={project.imageAlt} tag={project.category} eager={eager} />
 
   <div class={s.body}>
-    <p class={s.client}>{project.client}</p>
+    {project.client && <p class={s.client}>{project.client}</p>}
     <Heading class={s.title}>{project.title}</Heading>
     <p class={s.summary}>{project.summary}</p>
     <ul class={s.tech} aria-label="Tech used">
@@ -43,7 +43,7 @@ const href = `/projects/${project.slug}`;
   </div>
 
   <div class={s.foot}>
-    <span class={s.role}>{project.role}</span>
+    {project.role ? <span class={s.role}>{project.role}</span> : <span />}
     <ActionButton label={selectLabel} href={href} size="sm" ariaLabel={`${selectLabel} ${project.title}`} />
   </div>
 </article>

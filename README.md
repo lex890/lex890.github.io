@@ -1,6 +1,6 @@
 # leks-portfolio
 
-Personal portfolio and printable CV for **John Lexter, Software Developer**.
+Personal portfolio and printable CV for **John Lexter S. Hiteroza, Software Engineer**.
 Live at **https://lex890.github.io**.
 
 Built with Astro 7 (static output), React islands, shadcn/ui and SCSS. All
@@ -46,7 +46,7 @@ Everything you can read on the site comes from `src/data/`:
 
 Rules (checked on every build):
 
-- Dates are `"YYYY-MM"`; use `null` for "Present".
+- Dates are `"YYYY-MM"`, or `"YYYY"` when only the year is known; use `null` for "Present".
 - Optional fields stay in the file as `null` (or `[]`) rather than being deleted.
 - Unknown or misspelled keys are errors.
 

@@ -4,12 +4,12 @@
     "menuLabel": "Menu"
   },
   "hero": {
-    "badge": "Available for full-time roles",
-    "photoAlt": "Portrait of John Lexter",
+    "badge": "Open to Full Stack, Software Engineer, and Tech Consultant roles, remote or hybrid",
+    "photoAlt": "Portrait of John Lexter S. Hiteroza",
     "classCard": {
       "label": "Class",
-      "title": "Full-stack + AI",
-      "text": "TypeScript · Next.js · Express · Node.js"
+      "title": "Full-stack · Cloud · Data",
+      "text": "React · Node.js · AWS · PostgreSQL"
     },
     "stats": [
       {
@@ -150,7 +150,7 @@
     "academy": {
       "label": "Academy",
       "title": "FEU Alabang",
-      "text": "BS Computer Science"
+      "text": "B.S. Computer Science"
     },
     "status": {
       "label": "Status",
@@ -175,7 +175,7 @@
   "projectsPage": {
     "title": "Projects",
     "label": "Select a project",
-    "description": "Projects by John Lexter: data platforms, full-stack web apps and machine learning tools.",
+    "description": "Projects by John Lexter S. Hiteroza: a cryptocurrency risk assessment system and a house energy management app.",
     "filterLabel": "Filter by category",
     "allLabel": "All",
     "countText": "Showing {shown} of {total} projects"
@@ -195,7 +195,7 @@
   },
   "cv": {
     "title": "CV",
-    "description": "CV of John Lexter, Software Developer: experience, projects, skills, education and certifications.",
+    "description": "CV of John Lexter S. Hiteroza, Software Engineer: experience, projects, skills, education and certifications.",
     "printLabel": "Print / Save as PDF",
     "backLabel": "Back to site",
     "headings": {

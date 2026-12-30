@@ -1,5 +1,6 @@
 [
-  { "id": "cs50x", "title": "CS50x: Introduction to Computer Science", "issuer": "edX", "date": "2022-12", "url": null },
-  { "id": "its-java", "title": "Information Technology Specialist – Java", "issuer": "Certiport", "date": "2023-11", "url": null },
-  { "id": "its-python", "title": "Information Technology Specialist – Python", "issuer": "Certiport", "date": "2024-06", "url": null }
+  { "id": "fcc-rwd", "title": "Responsive Web Design", "issuer": "freeCodeCamp", "date": "2024", "url": null },
+  { "id": "its-python", "title": "IT Specialist: Python", "issuer": "Certiport", "date": "2024", "url": null },
+  { "id": "its-java", "title": "IT Specialist: Java", "issuer": "Certiport", "date": "2023", "url": null },
+  { "id": "cs50", "title": "CS50 Introduction to Computer Science", "issuer": "HarvardX/edX", "date": "2022", "url": null }
 ]

@@ -23,6 +23,11 @@ import { z } from 'astro/zod';
 /** "2026-04" */
 const yearMonth = z.string().regex(/^\d{4}-(0[1-9]|1[0-2])$/, 'Use "YYYY-MM", e.g. "2026-04"');
 
+/** "2026-04" or "2026" when only the year is known */
+const yearOrMonth = z
+  .string()
+  .regex(/^\d{4}(-(0[1-9]|1[0-2]))?$/, 'Use "YYYY-MM" or "YYYY", e.g. "2026-04" or "2026"');
+
 /** Root-relative path to a file in public/, e.g. "/images/x.svg" */
 const publicPath = z.string().startsWith('/', 'Paths must start with "/" (relative to public/)');
 
@@ -110,7 +115,7 @@ const projects = defineCollection({
       caseStudy: url.nullable(),
     }),
     featured: z.boolean(),
-    date: yearMonth.nullable(),
+    date: yearOrMonth.nullable(),
   }),
 });
 
@@ -145,7 +150,7 @@ const certifications = defineCollection({
     order,
     title: z.string().min(1),
     issuer: z.string().min(1),
-    date: yearMonth,
+    date: yearOrMonth,
     url: url.nullable(),
   }),
 });

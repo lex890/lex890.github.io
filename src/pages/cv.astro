@@ -78,11 +78,11 @@ const siteUrl = Astro.site ? { href: Astro.site.href, text: Astro.site.host } : 
               </h3>
               <p class={s.date}>{formatRange(job.start, job.end)}</p>
             </div>
-            <p class={s.meta}>{job.location}</p>
+            {job.location && <p class={s.meta}>{job.location}</p>}
             <ul class={s.bullets}>
               {job.highlights.map((x) => <li>{x}</li>)}
             </ul>
-            <p class={s.tech}>{job.tech.join(' · ')}</p>
+            {job.tech.length > 0 && <p class={s.tech}>{job.tech.join(' · ')}</p>}
           </div>
         ))
       }
@@ -97,9 +97,9 @@ const siteUrl = Astro.site ? { href: Astro.site.href, text: Astro.site.host } : 
               <h3 class={s.h3}>{p.title}</h3>
               {p.date && <p class={s.date}>{formatMonth(p.date)}</p>}
             </div>
-            <p class={s.meta}>
-              {p.client} · {p.role}
-            </p>
+            {(p.client || p.role) && (
+              <p class={s.meta}>{[p.client, p.role].filter(Boolean).join(' · ')}</p>
+            )}
             <ul class={s.bullets}>
               {p.highlights.map((x) => <li>{x}</li>)}
             </ul>
@@ -131,12 +131,12 @@ const siteUrl = Astro.site ? { href: Astro.site.href, text: Astro.site.host } : 
             <div class:list={[s.entry, "print-keep"]}>
               <h3 class={s.h3}>{ed.degree}</h3>
               <p class={s.meta}>
-                {ed.school} · {formatRange(ed.start, ed.end)}
+                {ed.school} · {ed.notes[0] ?? formatRange(ed.start, ed.end)}
               </p>
               <p class={s.meta}>{ed.location}</p>
-              {ed.notes.length > 0 && (
+              {ed.notes.length > 1 && (
                 <ul class={s.bullets}>
-                  {ed.notes.map((x) => <li>{x}</li>)}
+                  {ed.notes.slice(1).map((x) => <li>{x}</li>)}
                 </ul>
               )}
             </div>

@@ -55,9 +55,11 @@ const statRows = player.stats.map((row) => ({
       <div class={s.tiles}>
         <InfoTile variant="yellow" label={about.base.label} title={about.base.title} />
         <InfoTile variant="white" label={about.academy.label} title={about.academy.title}>
-          {about.academy.text}{school && ` · ${formatYearRange(school.start, school.end)}`}
+          {about.academy.text}{school && ` · ${school.notes[0] ?? formatYearRange(school.start, school.end)}`}
         </InfoTile>
-        <InfoTile variant="black" label={about.status.label} title={about.status.title} />
+        <InfoTile variant="black" label={about.status.label} title={about.status.title}>
+          {site.availability}
+        </InfoTile>
       </div>
     </div>
   </div>
